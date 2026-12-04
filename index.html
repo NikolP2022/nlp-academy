@@ -131,6 +131,8 @@ const volumeOneChapters=volumeOneTitles.map((title,i)=>{const s=volumeOneSection
 books.one.chapters=[volumePrologues.one,...volumeOneChapters];
 
 for(const [id,p] of Object.entries(volumePrologues)){books[id].chapters.unshift(p);}
+// RESET: παλαιό εκπαιδευτικό περιεχόμενο όλων των τόμων αφαιρέθηκε. Η νέα συγγραφή ξεκινά από μηδενική βάση.
+for (const volume of Object.values(books)) { volume.chapters = []; }
 let currentBook=null,currentChapter=0;
 function openBook(id){currentBook=id;currentChapter=0;document.getElementById('library').classList.add('hidden');document.getElementById('reader').classList.add('active');renderTOC();renderPage();document.getElementById('reader').scrollIntoView({block:'start',behavior:'smooth'})}
 function closeBook(){document.getElementById('reader').classList.remove('active');document.getElementById('library').classList.remove('hidden');document.getElementById('library').scrollIntoView({block:'start',behavior:'smooth'})}
