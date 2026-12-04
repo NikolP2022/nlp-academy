@@ -1,0 +1,1 @@
+Standalone Nikoleta Healthy Life NLP Academy. GitHub Pages deployment is configured through .github/workflows/pages.yml.
