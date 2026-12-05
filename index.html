@@ -179,10 +179,19 @@ function audioTextForChapter(){
  const holder=document.createElement("div");holder.innerHTML=raw;
  return (holder.innerText||holder.textContent||"").replace(/\s+/g," ").trim();
 }
-function splitSpeechText(text,max=1500){
- const sentences=text.match(/[^.!?;]+[.!?;]*/g)||[text],chunks=[];let part="";
- for(const sentence of sentences){if((part+sentence).length>max&&part){chunks.push(part.trim());part="";}part+=sentence;}
- if(part.trim())chunks.push(part.trim());return chunks;
+function splitSpeechText(text){
+ // Εκφώνηση πρόταση-πρόταση για φυσικό ρυθμό και καθαρές ανάσες.
+ return (text.match(/[^.!?;]+(?:[.!?;]+|$)/g)||[text])
+   .map(part=>part.replace(/\s+/g," ").trim())
+   .filter(Boolean);
+}
+function pauseAfterSentence(sentence){
+ const t=sentence.trim();
+ if(/[?!]+["»”']?$/.test(t))return 950;
+ if(/[.]+["»”']?$/.test(t))return 700;
+ if(/[;:]$/.test(t))return 550;
+ if(/,$/.test(t))return 350;
+ return 600;
 }
 function updateAudioUI(status){
  document.getElementById("audioStatus").textContent=status;
@@ -202,7 +211,7 @@ function speakNextChunk(){
  utterance.lang="el-GR";utterance.rate=Number(document.getElementById("audioRate").value)||1;
  const voices=speechSynthesis.getVoices();const greek=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("el"));
  if(greek)utterance.voice=greek;
- utterance.onend=()=>speakNextChunk();
+ utterance.onend=()=>{const previous=audioChunks[audioIndex-1]||"";setTimeout(()=>speakNextChunk(),pauseAfterSentence(previous));};
  utterance.onerror=()=>{audioActive=false;updateAudioUI("Η ακρόαση διακόπηκε από τον browser");};
  speechSynthesis.speak(utterance);updateAudioUI("Ακούς το κεφάλαιο "+(currentChapter===0?"Πρόλογος":currentChapter));
 }
