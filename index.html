@@ -188,11 +188,49 @@ three:{label:"ΤΟΜΟΣ 3 · ΗΓΕΣΙΑ ΚΑΙ ΕΠΙΤΥΧΙΑ",title:"Ηγ�
 let currentBook=null,currentChapter=0;
 
 let audioChunks=[],audioIndex=0,audioActive=false,audioTimer=null;
+const SPEECH_PRONUNCIATION = [
+ ["Herbalife Nutrition","Χέρμπαλάιφ Νιουτρίσον"],
+ ["Founder's Circle","Φάουντερζ Σέρκλ"],
+ ["Founder’s Circle","Φάουντερζ Σέρκλ"],
+ ["Herbalife","Χέρμπαλάιφ"],
+ ["Marketing","Μάρκετινγκ"],
+ ["Leadership","Λίντερσιπ"],
+ ["Wellness","Γουέλνες"],
+ ["Nutrition","Νιουτρίσον"],
+ ["Mindset","Μάιντσετ"],
+ ["Coaching","Κόουτσινγκ"],
+ ["Coach","Κόουτς"],
+ ["Sales","Σέιλς"],
+ ["Business","Μπίζνες"],
+ ["Personal Branding","Πέρσοναλ Μπράντινγκ"],
+ ["Branding","Μπράντινγκ"],
+ ["Founder","Φάουντερ"],
+ ["Circle","Σέρκλ"],
+ ["CEO","Σι Ι Όου"],
+ ["NLP","Εν Ελ Πι"],
+ ["SMART","Σμαρτ"],
+ ["Follow-up","Φόλοου απ"],
+ ["Follow up","Φόλοου απ"],
+ ["Online","Ονλάιν"],
+ ["Offline","Οφλάιν"],
+ ["Team","Τιμ"],
+ ["Leader","Λίντερ"],
+ ["Training","Τρέινινγκ"],
+ ["Marketing Plan","Μάρκετινγκ Πλαν"]
+];
+function prepareSpeechPronunciation(text){
+ let spoken=text;
+ for(const [term,pronunciation] of SPEECH_PRONUNCIATION){
+   const pattern=new RegExp("(^|[^\\p{L}\\p{N}])("+term+")(?=$|[^\\p{L}\\p{N}])","giu");
+   spoken=spoken.replace(pattern,(_match,prefix)=>prefix+pronunciation);
+ }
+ return spoken;
+}
 function audioTextForChapter(){
  const c=books[currentBook].chapters[currentChapter];
  const raw=[c.title,...c.sections.flatMap(x=>x)].join(". ");
  const holder=document.createElement("div");holder.innerHTML=raw;
- return (holder.innerText||holder.textContent||"").replace(/\s+/g," ").trim();
+ return prepareSpeechPronunciation((holder.innerText||holder.textContent||"").replace(/\s+/g," ").trim());
 }
 function splitSpeechText(text){
  // Μία ενιαία ελληνική αφήγηση σε όλο το κείμενο.
