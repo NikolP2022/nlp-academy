@@ -55,7 +55,49 @@
 @media(max-width:700px){.appbar{height:60px}.brandname{font-size:12px}.appbar-actions .plainbtn{padding:7px 9px}.intro{display:block}.edition{display:block;margin-top:12px}.library{grid-template-columns:1fr;max-width:430px;margin:auto}.book-cover{min-height:460px}.reader-layout{grid-template-columns:1fr}.toc{position:static;max-height:270px}.book-page{min-height:760px;padding:30px 25px 72px}.book-page p,.book-page li{font-size:14px;line-height:1.85}.chapter-title{font-size:34px}.reader-head{align-items:flex-start}.page-controls{align-items:stretch}.page-control-group{flex:1}.page-control-group button{flex:1}.page-controls .primary{font-size:11px;padding:10px}.note-strip{padding:17px}.page-footer{left:25px;right:25px}}
 @page{size:A4;margin:0}
 @media print{body{background:white}.appbar,.intro,.library,.note-strip,.reader-head,.toc,.page-controls,.progressline{display:none!important}.shell{padding:0;max-width:none}.reader{display:block!important}.reader-layout{display:block}.book-page{width:210mm;min-height:297mm;height:297mm;border:0;box-shadow:none;padding:20mm 23mm 23mm;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.book-page:before{inset:7mm}.book-page p,.book-page li{font-size:10.5pt;line-height:1.7}.chapter-title{font-size:27pt}.page-footer{left:23mm;right:23mm;bottom:10mm}.page-controls{display:none}}
- .reader-titlebar{background:linear-gradient(115deg,#103c2d,#1b5740);color:#f8f1df;border:1px solid #b99554;padding:22px 28px;margin:0 0 20px;box-shadow:0 10px 28px rgba(24,50,37,.12)}.reader-volume-kicker{font:700 9px "DM Sans",sans-serif;letter-spacing:2.4px;color:#dfc58e}.reader-titlebar h1{font:600 clamp(26px,3vw,38px) "Playfair Display",Georgia,serif;margin:7px 0 3px;line-height:1.15}.reader-titlebar p{font:12px "DM Sans",sans-serif;color:#e8dfcb;margin:0}.toc-volume{font:700 10px/1.6 "DM Sans",sans-serif;letter-spacing:1.2px;color:#9a7842;border-bottom:1px solid #d9c9aa;padding:0 0 10px;margin-bottom:12px}#bookPage{scroll-margin-top:82px}.page-position{font:10px "DM Sans",sans-serif;color:#8e794e;letter-spacing:1px;text-align:center;min-width:76px}@media(max-width:700px){.reader-titlebar{padding:18px 20px;margin-bottom:14px}.toc{max-height:230px}.reader-layout{gap:14px}.page-controls{position:relative}.page-position{align-self:center}}</style></head>
+ .reader-titlebar{background:linear-gradient(115deg,#103c2d,#1b5740);color:#f8f1df;border:1px solid #b99554;padding:22px 28px;margin:0 0 20px;box-shadow:0 10px 28px rgba(24,50,37,.12)}.reader-volume-kicker{font:700 9px "DM Sans",sans-serif;letter-spacing:2.4px;color:#dfc58e}.reader-titlebar h1{font:600 clamp(26px,3vw,38px) "Playfair Display",Georgia,serif;margin:7px 0 3px;line-height:1.15}.reader-titlebar p{font:12px "DM Sans",sans-serif;color:#e8dfcb;margin:0}.toc-volume{font:700 10px/1.6 "DM Sans",sans-serif;letter-spacing:1.2px;color:#9a7842;border-bottom:1px solid #d9c9aa;padding:0 0 10px;margin-bottom:12px}#bookPage{scroll-margin-top:82px}.page-position{font:10px "DM Sans",sans-serif;color:#8e794e;letter-spacing:1px;text-align:center;min-width:76px}@media(max-width:700px){.reader-titlebar{padding:18px 20px;margin-bottom:14px}.toc{max-height:230px}.reader-layout{gap:14px}.page-controls{position:relative}.page-position{align-self:center}}
+/* PREMIUM EMERALD & GOLD EDITION — visual-only refinement */
+:root{--ink:#26372e;--muted:#70786f;--paper:#fffdf7;--canvas:#e9e4d9;--green:#123f30;--green2:#092d23;--gold:#c2a064;--line:#dfd2b9;--sage:#edf1e9;--shadow:0 20px 55px rgba(22,45,34,.14)}
+body{background:radial-gradient(ellipse at 50% 0%,#f7f3e9 0,#e9e4d9 72%);color:var(--ink)}
+.appbar{background:linear-gradient(105deg,#082d23,#164b38 58%,#0b3428);border-bottom:2px solid #c6a567;box-shadow:0 5px 22px rgba(12,44,32,.16)}
+.brandmark{box-shadow:inset 0 0 0 3px rgba(194,160,100,.10)}
+.intro h1{color:#103d2e;letter-spacing:-.7px}
+.kicker,.edition,.reader-label{color:#98743d}
+.book-card{background:linear-gradient(145deg,#fffefa,#f6f1e6);border:1px solid #d5c29d;box-shadow:0 15px 38px rgba(27,48,36,.12);border-radius:3px}
+.book-cover{box-shadow:inset 0 0 30px rgba(0,0,0,.12)}
+.cover-one{background:radial-gradient(ellipse at 50% 65%,#22684b 0,#104632 48%,#082a21 100%)}
+.cover-two{background:radial-gradient(ellipse at 52% 72%,#52704e 0,#194b39 45%,#092c23 100%)}
+.cover-three{background:radial-gradient(ellipse at 50% 72%,#456b63 0,#153f38 48%,#082b28 100%)}
+.primary{background:linear-gradient(110deg,#0d392b,#1a563d);border-color:#b89555;box-shadow:0 3px 9px rgba(15,57,41,.12)}
+.primary:hover{background:linear-gradient(110deg,#174d38,#236449)}
+.secondary{background:#fbf8f0;border-color:#cdbb98}
+.note-strip,.reader-titlebar{background:linear-gradient(115deg,#082d23,#164c38 60%,#0b3529);border-color:#c3a064;box-shadow:0 12px 30px rgba(15,49,35,.14)}
+.reader-titlebar{position:relative;overflow:hidden}
+.reader-titlebar:after{content:"✧";position:absolute;right:28px;top:50%;transform:translateY(-50%);font:70px 'Cormorant Garamond',serif;color:rgba(222,195,139,.18)}
+.toc{background:linear-gradient(160deg,#fbf8f0,#f1ecdf);border:1px solid #d5c29e;box-shadow:0 8px 25px rgba(30,48,35,.07)}
+.toc h3{color:#123f30}
+.toc button{border-bottom-color:#e4dac7}
+.toc button.active{background:#e8ede4;border-left-color:#bd9958;color:#103f2e}
+.book-page{background:linear-gradient(145deg,#fffef9,#fcf8ee);border:1px solid #d4c29f;box-shadow:0 20px 55px rgba(29,45,34,.14)}
+.book-page:before{inset:15px;border:1px solid #e4d7bd}
+.page-topline{border-bottom-color:#cdb98f;color:#907342}
+.chapter-kicker{color:#98743d}
+.chapter-title{color:#123f30;letter-spacing:-.6px}
+.chapter-deck{color:#756d5d;border-left:3px solid #c2a064}
+.section-title{color:#174a35;font-family:'Playfair Display',Georgia,serif;font-size:19px}
+.section-title .mini-icon{background:#f7f1e4;border-color:#c9ad76;color:#99763e}
+.book-page p,.book-page li{color:#35463b}
+.book-page strong{color:#124632}
+.feature-box{background:linear-gradient(110deg,#edf2e9,#f7f5ec);border-color:#d6dfd0;border-left-color:#bd9958}
+.example-box{background:#faf4e8;border-color:#e4d5b6}
+.exercise-box{background:#eff4ed;border-color:#d0ddcf}
+.page-footer{border-top-color:#ddcfb3;color:#987b4b}
+.progressline{background:#e4ddcf}
+.progressline span{background:linear-gradient(90deg,#9b783e,#d5b978,#9b783e)}
+@media(max-width:700px){.reader-titlebar:after{right:12px;font-size:48px}.book-page:before{inset:9px}}
+@media print{body{background:#fff}.book-page{background:#fffdf7}}
+
+</style></head>
 <body><header class="appbar"><div class="brand"><div class="brandmark">✦</div><div class="brandname">NIKOΛETA HEALTHY LIFE<small>HERBALIFE · NLP · LEADERSHIP LIBRARY</small></div></div><div class="appbar-actions"><button class="plainbtn" onclick="window.print()">Εκτύπωση / PDF</button></div></header>
 <main class="shell">
 <section id="library">
