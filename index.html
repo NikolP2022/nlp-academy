@@ -161,7 +161,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#f7f3e9 0,#e9e4d9 72%);color:v
 </div>
 <div class="note-strip"><div class="ornament">❧</div><div><strong>Ένα βιβλίο που διαβάζεται, μελετάται και εφαρμόζεται.</strong><p>Η σελιδοποίηση, η τυπογραφία και τα διακριτικά γραφικά έχουν σχεδιαστεί ως ενιαία εκδοτική ταυτότητα. Το εκπαιδευτικό περιεχόμενο θα αναπτύσσεται και θα ελέγχεται πριν χαρακτηριστεί ολοκληρωμένος κάθε τόμος.</p></div></div>
 </section>
-<section id="reader" class="reader"><div class="reader-head"><button class="back" onclick="closeBook()">← Επιστροφή στη βιβλιοθήκη</button><div class="reader-label" id="readerLabel"></div></div><div class="reader-titlebar"><div class="reader-volume-kicker">Η ΕΚΠΑΙΔΕΥΤΙΚΗ ΤΡΙΛΟΓΙΑ · HERBALIFE & NLP</div><h1 id="readerBookTitle"></h1><p id="readerBookSubtitle"></p></div><div class="audio-panel" role="region" aria-label="Ακρόαση κεφαλαίου"><span class="audio-label">🎧 ΑΚΟΥΣΕ ΤΟ ΚΕΦΑΛΑΙΟ</span><button type="button" id="audioPlay" onclick="playChapter()">▶ Αναπαραγωγή</button><button type="button" class="audio-secondary" id="audioPause" onclick="pauseChapter()" disabled>Ⅱ Παύση</button><button type="button" class="audio-secondary" id="audioStop" onclick="stopChapter()" disabled>■ Διακοπή</button><select id="audioRate" aria-label="Ταχύτητα ανάγνωσης"><option value="0.85">Αργά</option><option value="0.95" selected>Κανονικά</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select><span id="audioStatus" aria-live="polite">Έτοιμο για ακρόαση</span></div><div class="reader-layout"><aside class="toc"><div class="toc-volume" id="tocVolume"></div><h3>Περιεχόμενα κεφαλαίων</h3><div id="tocItems"></div></aside><div class="page-wrap"><div class="progressline"><span id="progressBar"></span></div><article id="bookPage" class="book-page"></article><div class="page-controls"><div class="page-control-group"><button class="secondary" id="prevBtn" onclick="move(-1)">← Προηγούμενη</button></div><div class="page-position" id="pagePosition"></div><div class="page-control-group"><button class="primary" id="nextBtn" onclick="move(1)">Επόμενη →</button></div></div></div></div></section>
+<section id="reader" class="reader"><div class="reader-head"><button class="back" onclick="closeBook()">← Επιστροφή στη βιβλιοθήκη</button><div class="reader-label" id="readerLabel"></div></div><div class="reader-titlebar"><div class="reader-volume-kicker">Η ΕΚΠΑΙΔΕΥΤΙΚΗ ΤΡΙΛΟΓΙΑ · HERBALIFE & NLP</div><h1 id="readerBookTitle"></h1><p id="readerBookSubtitle"></p></div><div class="audio-panel" role="region" aria-label="Ακρόαση κεφαλαίου"><span class="audio-label">🎧 ΑΚΟΥΣΕ ΤΟ ΚΕΦΑΛΑΙΟ</span><button type="button" id="audioPlay" onclick="playChapter()">▶ Αναπαραγωγή</button><button type="button" class="audio-secondary" id="audioPause" onclick="pauseChapter()" disabled>Ⅱ Παύση</button><button type="button" class="audio-secondary" id="audioStop" onclick="stopChapter()" disabled>■ Διακοπή</button><select id="audioRate" aria-label="Ταχύτητα ανάγνωσης"><option value="0.9">Αργά</option><option value="1" selected>Κανονικά</option><option value="1.1">1,1×</option><option value="1.3">1,3×</option></select><span id="audioStatus" aria-live="polite">Έτοιμο για ακρόαση</span></div><div class="reader-layout"><aside class="toc"><div class="toc-volume" id="tocVolume"></div><h3>Περιεχόμενα κεφαλαίων</h3><div id="tocItems"></div></aside><div class="page-wrap"><div class="progressline"><span id="progressBar"></span></div><article id="bookPage" class="book-page"></article><div class="page-controls"><div class="page-control-group"><button class="secondary" id="prevBtn" onclick="move(-1)">← Προηγούμενη</button></div><div class="page-position" id="pagePosition"></div><div class="page-control-group"><button class="primary" id="nextBtn" onclick="move(1)">Επόμενη →</button></div></div></div></div></section>
 </main>
 <script>
 /* Ενσωματωμένο περιεχόμενο Τόμου 1 — αποφεύγεται αποτυχία φόρτωσης εξωτερικού αρχείου */
@@ -195,16 +195,22 @@ function audioTextForChapter(){
  return (holder.innerText||holder.textContent||"").replace(/\s+/g," ").trim();
 }
 function splitSpeechText(text){
- // Κρατάμε τις αγγλικές φράσεις ενιαίες για να μην ακούγονται συλλαβισμένες.
+ // Δεν χωρίζουμε ελληνικές και αγγλικές λέξεις σε διαφορετικές εκφωνήσεις.
+ // Αυτό προκαλούσε απότομες αλλαγές προφοράς και αφύσικες παύσεις.
  const sentences=(text.match(/[^.!?;]+[.!?;]+(?:[”»"'”])?|[^.!?;]+$/g)||[text]);
  const chunks=[];
+ let buffer="";
  for(const sentence of sentences){
-   const parts=sentence.match(/[A-Za-z][A-Za-z0-9'’&-]*(?:\s+[A-Za-z][A-Za-z0-9'’&-]*)*|[^A-Za-z]+/g)||[sentence];
-   for(const part of parts){
-     const clean=part.replace(/\s+/g," ").trim();
-     if(clean)chunks.push({text:clean,lang:/^[A-Za-z]/.test(clean)?"en":"el"});
+   const clean=sentence.replace(/\s+/g," ").trim();
+   if(!clean)continue;
+   if(buffer && (buffer.length+clean.length+1)>320){
+     chunks.push({text:buffer,lang:"el"});
+     buffer=clean;
+   }else{
+     buffer+=(buffer?" ":"")+clean;
    }
  }
+ if(buffer)chunks.push({text:buffer,lang:"el"});
  return chunks;
 }
 function chooseVoiceForLanguage(lang){
@@ -221,11 +227,11 @@ function chooseVoiceForLanguage(lang){
 function pauseAfterSentence(sentence){
  const t=sentence.trim();
  // Το ελληνικό ερωτηματικό είναι το ελληνικό «;».
- if(/[;?][”»"'”]?$/.test(t))return 1050;
- if(/[!][”»"'”]?$/.test(t))return 850;
- if(/[.][”»"'”]?$/.test(t))return 650;
- if(/[:][”»"'”]?$/.test(t))return 500;
- return 550;
+ if(/[;?][”»"'”]?$/.test(t))return 180;
+ if(/[!][”»"'”]?$/.test(t))return 150;
+ if(/[.][”»"'”]?$/.test(t))return 130;
+ if(/[:][”»"'”]?$/.test(t))return 110;
+ return 120;
 }
 function updateAudioUI(status){
  document.getElementById("audioStatus").textContent=status;
@@ -262,8 +268,8 @@ function speakNextChunk(){
  const femaleVoice=chooseGreekFemaleVoice();
  utterance.voice=femaleVoice||null;
  utterance.lang=chunk.lang==="en"?"en-US":"el-GR";
- utterance.rate=Number(document.getElementById("audioRate").value)||0.95;
- utterance.pitch=1.06;
+ utterance.rate=Number(document.getElementById("audioRate").value)||1;
+ utterance.pitch=1;
  utterance.volume=1;
  utterance.onend=()=>{const previous=chunk.text;clearTimeout(audioTimer);audioTimer=setTimeout(()=>speakNextChunk(),pauseAfterSentence(previous));};
  utterance.onerror=()=>{audioActive=false;updateAudioUI("Η ακρόαση διακόπηκε από τον browser");};
