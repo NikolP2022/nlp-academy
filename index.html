@@ -172,7 +172,7 @@ three:{label:"ΤΟΜΟΣ 3 · ΗΓΕΣΙΑ ΚΑΙ ΕΠΙΤΥΧΙΑ",title:"Ηγ�
 };
 let currentBook=null,currentChapter=0;
 
-let audioChunks=[],audioIndex=0,audioActive=false;
+let audioChunks=[],audioIndex=0,audioActive=false,audioTimer=null;
 function audioTextForChapter(){
  const c=books[currentBook].chapters[currentChapter];
  const raw=[c.title,...c.sections.flatMap(x=>x)].join(". ");
@@ -180,18 +180,19 @@ function audioTextForChapter(){
  return (holder.innerText||holder.textContent||"").replace(/\s+/g," ").trim();
 }
 function splitSpeechText(text){
- // Εκφώνηση πρόταση-πρόταση για φυσικό ρυθμό και καθαρές ανάσες.
- return (text.match(/[^.!?;]+(?:[.!?;]+|$)/g)||[text])
+ // Κρατάμε ολόκληρες προτάσεις και τα σημεία στίξης τους.
+ return (text.match(/[^.!?;]+[.!?;]+(?:[”»"'”])?|[^.!?;]+$/g)||[text])
    .map(part=>part.replace(/\s+/g," ").trim())
    .filter(Boolean);
 }
 function pauseAfterSentence(sentence){
  const t=sentence.trim();
- if(/[?!]+["»”']?$/.test(t))return 950;
- if(/[.]+["»”']?$/.test(t))return 700;
- if(/[;:]$/.test(t))return 550;
- if(/,$/.test(t))return 350;
- return 600;
+ // Το ελληνικό ερωτηματικό είναι το ελληνικό «;».
+ if(/[;?][”»"'”]?$/.test(t))return 1050;
+ if(/[!][”»"'”]?$/.test(t))return 850;
+ if(/[.][”»"'”]?$/.test(t))return 650;
+ if(/[:][”»"'”]?$/.test(t))return 500;
+ return 550;
 }
 function updateAudioUI(status){
  document.getElementById("audioStatus").textContent=status;
@@ -211,7 +212,7 @@ function speakNextChunk(){
  utterance.lang="el-GR";utterance.rate=Number(document.getElementById("audioRate").value)||1;
  const voices=speechSynthesis.getVoices();const greek=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("el"));
  if(greek)utterance.voice=greek;
- utterance.onend=()=>{const previous=audioChunks[audioIndex-1]||"";setTimeout(()=>speakNextChunk(),pauseAfterSentence(previous));};
+ utterance.onend=()=>{const previous=audioChunks[audioIndex-1]||"";clearTimeout(audioTimer);audioTimer=setTimeout(()=>speakNextChunk(),pauseAfterSentence(previous));};
  utterance.onerror=()=>{audioActive=false;updateAudioUI("Η ακρόαση διακόπηκε από τον browser");};
  speechSynthesis.speak(utterance);updateAudioUI("Ακούς το κεφάλαιο "+(currentChapter===0?"Πρόλογος":currentChapter));
 }
@@ -222,7 +223,7 @@ function pauseChapter(){
 }
 function stopChapter(){
  if("speechSynthesis" in window)speechSynthesis.cancel();
- audioActive=false;audioChunks=[];audioIndex=0;updateAudioUI("Η ακρόαση σταμάτησε");
+ clearTimeout(audioTimer);audioTimer=null;audioActive=false;audioChunks=[];audioIndex=0;updateAudioUI("Η ακρόαση σταμάτησε");
 }
 
 function openBook(id){currentBook=id;currentChapter=0;document.getElementById("library").classList.add("hidden");document.getElementById("reader").classList.add("active");renderTOC();renderPage();document.getElementById("reader").scrollIntoView({block:"start",behavior:"smooth"});}
