@@ -195,18 +195,25 @@ function audioTextForChapter(){
  return (holder.innerText||holder.textContent||"").replace(/\s+/g," ").trim();
 }
 function splitSpeechText(text){
- // Χωρίζουμε σε τμήματα ανά γλώσσα, ώστε οι αγγλικοί όροι
- // να εκφωνούνται από αγγλική φωνή και τα ελληνικά από ελληνική.
- const tokens=text.match(/[A-Za-z]+(?:[’'][A-Za-z]+)*|[Α-Ωα-ωΆΈΉΊΌΎΏάέήίόύώϊϋΐΰ]+|\\d+|[^\\s]+|\\s+/g)||[text];
+ // Κρατάμε κάθε συνεχόμενη φράση στην ίδια γλώσσα, ώστε οι αγγλικοί όροι
+ // να μη διαβάζονται με ελληνική προφορά και να αποφεύγονται άσκοπες εναλλαγές.
+ const tokens=text.match(/[A-Za-z]+(?:[’'][A-Za-z]+)*|[Α-Ωα-ωΆΈΉΊΌΎΏάέήίόύώϊϋΐΰ]+|\d+|[^\s]+|\s+/g)||[text];
  const chunks=[];
  let buffer="",language="";
- const flush=()=>{const value=buffer.trim();if(value)chunks.push({text:value,lang:language||"el"});buffer="";};
+ const flush=()=>{
+   const value=buffer.trim();
+   if(value)chunks.push({text:value,lang:language||"el"});
+   buffer="";
+   language="";
+ };
  for(const token of tokens){
-   const nextLanguage=/[A-Za-z]/.test(token)?"en":(/[Α-Ωα-ωΆΈΉΊΌΎΏάέήίόύώϊϋΐΰ]/.test(token)?"el":language||"el");
-   if(buffer && nextLanguage!==language)flush();
+   const hasEnglish=/[A-Za-z]/.test(token);
+   const hasGreek=/[Α-Ωα-ωΆΈΉΊΌΎΏάέήίόύώϊϋΐΰ]/.test(token);
+   const nextLanguage=hasEnglish?"en":(hasGreek?"el":language||"el");
+   if(buffer&&nextLanguage!==language)flush();
    if(!buffer)language=nextLanguage;
    buffer+=token;
-   if(buffer.length>=300 && /[.!?;,:]\\s*$/.test(buffer))flush();
+   if(buffer.length>=300&&/[.!?;,:]\s*$/.test(buffer))flush();
  }
  flush();
  return chunks;
@@ -215,8 +222,14 @@ function chooseVoiceForLanguage(lang){
  const voices=speechSynthesis.getVoices();
  const matching=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang));
  if(!matching.length)return null;
- const femaleHints=/female|woman|zira|susan|hazel|samantha|karen|victoria|aria|jenny|natasha|emma|olivia|ava|serena|fiona|moira|tessa|siri.*female|google uk english female|microsoft.*(aria|jenny|sara|libby)|en-gb.*female/i;
  const maleHints=/male|man|david|mark|james|daniel|guy|thomas|fred|george|ryan|brian/i;
+ if(lang==="en"){
+   const preferred=/aria|jenny|sonia|libby|natasha|emma|olivia|ava|samantha|karen|victoria|serena|fiona|moira|tessa|zira|susan|hazel|google.*(us|uk).*english|microsoft.*(aria|jenny|sara|libby)|natural|neural/i;
+   return matching.find(v=>preferred.test(v.name)&&!maleHints.test(v.name))
+     ||matching.find(v=>!maleHints.test(v.name))
+     ||matching[0];
+ }
+ const femaleHints=/female|woman|zira|susan|hazel|samantha|karen|victoria|aria|jenny|natasha|emma|olivia|ava|serena|fiona|moira|tessa/i;
  return matching.find(v=>femaleHints.test(v.name)&&!maleHints.test(v.name))
    ||matching.find(v=>/female|woman/i.test(v.name))
    ||matching.find(v=>!maleHints.test(v.name))
