@@ -112,6 +112,18 @@ body{background:radial-gradient(ellipse at 50% 0%,#f7f3e9 0,#e9e4d9 72%);color:v
 @media(max-width:700px){.reader-titlebar:after{right:12px;font-size:48px}.book-page:before{inset:9px}}
 @media print{body{background:#fff}.book-page{background:#fffdf7}}
 
+
+/* FINAL TYPOGRAPHY OVERRIDE — must remain last in the stylesheet */
+.book-page p,.book-page li{font-family:'Lora',Georgia,serif!important;font-size:16px!important;line-height:1.92!important;letter-spacing:.04px}
+.book-page p{margin:0 0 19px}
+.chapter-title{font-family:'Playfair Display',Georgia,serif!important;font-weight:600;letter-spacing:-.8px}
+.chapter-deck{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:21px!important;line-height:1.55}
+.section-title{font-family:'Playfair Display',Georgia,serif!important;font-size:20px!important;font-weight:600;letter-spacing:.05px;margin:31px 0 14px}
+.section-title .mini-icon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:inline-grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fffdf5,#eadbbd);border:1px solid #bd9958;box-shadow:0 2px 8px rgba(117,87,39,.16);font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:#8b672e}
+.chapter-kicker:after{content:"✧";font-size:15px;color:#bd9958;margin-left:2px}
+@media(max-width:700px){.book-page p,.book-page li{font-size:15px!important;line-height:1.88!important}.section-title{font-size:18px!important}.chapter-deck{font-size:20px!important}}
+@media print{.book-page p,.book-page li{font-size:11pt!important;line-height:1.72!important}}
+
 </style></head>
 <body><header class="appbar"><div class="brand"><div class="brandmark">✦</div><div class="brandname">NIKOΛETA HEALTHY LIFE<small>HERBALIFE · NLP · LEADERSHIP LIBRARY</small></div></div><div class="appbar-actions"><button class="plainbtn" onclick="window.print()">Εκτύπωση / PDF</button></div></header>
 <main class="shell">
