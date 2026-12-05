@@ -195,22 +195,20 @@ function audioTextForChapter(){
  return (holder.innerText||holder.textContent||"").replace(/\s+/g," ").trim();
 }
 function splitSpeechText(text){
- // Δεν χωρίζουμε ελληνικές και αγγλικές λέξεις σε διαφορετικές εκφωνήσεις.
- // Αυτό προκαλούσε απότομες αλλαγές προφοράς και αφύσικες παύσεις.
- const sentences=(text.match(/[^.!?;]+[.!?;]+(?:[”»"'”])?|[^.!?;]+$/g)||[text]);
+ // Χωρίζουμε σε τμήματα ανά γλώσσα, ώστε οι αγγλικοί όροι
+ // να εκφωνούνται από αγγλική φωνή και τα ελληνικά από ελληνική.
+ const tokens=text.match(/[A-Za-z]+(?:[’'][A-Za-z]+)*|[Α-Ωα-ωΆΈΉΊΌΎΏάέήίόύώϊϋΐΰ]+|\\d+|[^\\s]+|\\s+/g)||[text];
  const chunks=[];
- let buffer="";
- for(const sentence of sentences){
-   const clean=sentence.replace(/\s+/g," ").trim();
-   if(!clean)continue;
-   if(buffer && (buffer.length+clean.length+1)>320){
-     chunks.push({text:buffer,lang:"el"});
-     buffer=clean;
-   }else{
-     buffer+=(buffer?" ":"")+clean;
-   }
+ let buffer="",language="";
+ const flush=()=>{const value=buffer.trim();if(value)chunks.push({text:value,lang:language||"el"});buffer="";};
+ for(const token of tokens){
+   const nextLanguage=/[A-Za-z]/.test(token)?"en":(/[Α-Ωα-ωΆΈΉΊΌΎΏάέήίόύώϊϋΐΰ]/.test(token)?"el":language||"el");
+   if(buffer && nextLanguage!==language)flush();
+   if(!buffer)language=nextLanguage;
+   buffer+=token;
+   if(buffer.length>=300 && /[.!?;,:]\\s*$/.test(buffer))flush();
  }
- if(buffer)chunks.push({text:buffer,lang:"el"});
+ flush();
  return chunks;
 }
 function chooseVoiceForLanguage(lang){
@@ -263,15 +261,18 @@ function speakNextChunk(){
  if(!audioActive||audioIndex>=audioChunks.length){audioActive=false;updateAudioUI("Ολοκληρώθηκε η ακρόαση");return;}
  const chunk=audioChunks[audioIndex++];
  const utterance=new SpeechSynthesisUtterance(chunk.text);
- // Μία και η ίδια γυναικεία φωνή σε όλο το audiobook.
- // Αλλάζουμε μόνο τη γλώσσα προφοράς για τις αγγλικές λέξεις.
- const femaleVoice=chooseGreekFemaleVoice();
- utterance.voice=femaleVoice||null;
- utterance.lang=chunk.lang==="en"?"en-US":"el-GR";
+ const voice=chunk.lang==="en"?chooseVoiceForLanguage("en"):chooseGreekFemaleVoice();
+ utterance.voice=voice||null;
+ utterance.lang=voice&&voice.lang?voice.lang:(chunk.lang==="en"?"en-US":"el-GR");
  utterance.rate=Number(document.getElementById("audioRate").value)||1;
  utterance.pitch=1;
  utterance.volume=1;
- utterance.onend=()=>{const previous=chunk.text;clearTimeout(audioTimer);audioTimer=setTimeout(()=>speakNextChunk(),pauseAfterSentence(previous));};
+ utterance.onend=()=>{
+   const previous=chunk.text;
+   const endsSentence=/[.!?;][”»"'”]?$/.test(previous.trim());
+   clearTimeout(audioTimer);
+   audioTimer=setTimeout(()=>speakNextChunk(),endsSentence?pauseAfterSentence(previous):45);
+ };
  utterance.onerror=()=>{audioActive=false;updateAudioUI("Η ακρόαση διακόπηκε από τον browser");};
  speechSynthesis.speak(utterance);updateAudioUI("Ακούς το κεφάλαιο "+(currentChapter===0?"Πρόλογος":currentChapter));
 }
