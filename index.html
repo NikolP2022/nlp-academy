@@ -161,7 +161,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#f7f3e9 0,#e9e4d9 72%);color:v
 </div>
 <div class="note-strip"><div class="ornament">❧</div><div><strong>Ένα βιβλίο που διαβάζεται, μελετάται και εφαρμόζεται.</strong><p>Η σελιδοποίηση, η τυπογραφία και τα διακριτικά γραφικά έχουν σχεδιαστεί ως ενιαία εκδοτική ταυτότητα. Το εκπαιδευτικό περιεχόμενο θα αναπτύσσεται και θα ελέγχεται πριν χαρακτηριστεί ολοκληρωμένος κάθε τόμος.</p></div></div>
 </section>
-<section id="reader" class="reader"><div class="reader-head"><button class="back" onclick="closeBook()">← Επιστροφή στη βιβλιοθήκη</button><div class="reader-label" id="readerLabel"></div></div><div class="reader-titlebar"><div class="reader-volume-kicker">Η ΕΚΠΑΙΔΕΥΤΙΚΗ ΤΡΙΛΟΓΙΑ · HERBALIFE & NLP</div><h1 id="readerBookTitle"></h1><p id="readerBookSubtitle"></p></div><div class="audio-panel" role="region" aria-label="Ακρόαση κεφαλαίου"><span class="audio-label">🎧 ΑΚΟΥΣΕ ΤΟ ΚΕΦΑΛΑΙΟ</span><button type="button" id="audioPlay" onclick="playChapter()">▶ Αναπαραγωγή</button><button type="button" class="audio-secondary" id="audioPause" onclick="pauseChapter()" disabled>Ⅱ Παύση</button><button type="button" class="audio-secondary" id="audioStop" onclick="stopChapter()" disabled>■ Διακοπή</button><select id="audioRate" aria-label="Ταχύτητα ανάγνωσης"><option value="0.85">Αργά</option><option value="1" selected>Κανονικά</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select><span id="audioStatus" aria-live="polite">Έτοιμο για ακρόαση</span></div><div class="reader-layout"><aside class="toc"><div class="toc-volume" id="tocVolume"></div><h3>Περιεχόμενα κεφαλαίων</h3><div id="tocItems"></div></aside><div class="page-wrap"><div class="progressline"><span id="progressBar"></span></div><article id="bookPage" class="book-page"></article><div class="page-controls"><div class="page-control-group"><button class="secondary" id="prevBtn" onclick="move(-1)">← Προηγούμενη</button></div><div class="page-position" id="pagePosition"></div><div class="page-control-group"><button class="primary" id="nextBtn" onclick="move(1)">Επόμενη →</button></div></div></div></div></section>
+<section id="reader" class="reader"><div class="reader-head"><button class="back" onclick="closeBook()">← Επιστροφή στη βιβλιοθήκη</button><div class="reader-label" id="readerLabel"></div></div><div class="reader-titlebar"><div class="reader-volume-kicker">Η ΕΚΠΑΙΔΕΥΤΙΚΗ ΤΡΙΛΟΓΙΑ · HERBALIFE & NLP</div><h1 id="readerBookTitle"></h1><p id="readerBookSubtitle"></p></div><div class="audio-panel" role="region" aria-label="Ακρόαση κεφαλαίου"><span class="audio-label">🎧 ΑΚΟΥΣΕ ΤΟ ΚΕΦΑΛΑΙΟ</span><button type="button" id="audioPlay" onclick="playChapter()">▶ Αναπαραγωγή</button><button type="button" class="audio-secondary" id="audioPause" onclick="pauseChapter()" disabled>Ⅱ Παύση</button><button type="button" class="audio-secondary" id="audioStop" onclick="stopChapter()" disabled>■ Διακοπή</button><select id="audioRate" aria-label="Ταχύτητα ανάγνωσης"><option value="0.85">Αργά</option><option value="0.95" selected>Κανονικά</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select><span id="audioStatus" aria-live="polite">Έτοιμο για ακρόαση</span></div><div class="reader-layout"><aside class="toc"><div class="toc-volume" id="tocVolume"></div><h3>Περιεχόμενα κεφαλαίων</h3><div id="tocItems"></div></aside><div class="page-wrap"><div class="progressline"><span id="progressBar"></span></div><article id="bookPage" class="book-page"></article><div class="page-controls"><div class="page-control-group"><button class="secondary" id="prevBtn" onclick="move(-1)">← Προηγούμενη</button></div><div class="page-position" id="pagePosition"></div><div class="page-control-group"><button class="primary" id="nextBtn" onclick="move(1)">Επόμενη →</button></div></div></div></div></section>
 </main>
 <script src="./volume1-content.js"></script>
 <script>
@@ -206,12 +206,30 @@ function playChapter(){
  if(speechSynthesis.speaking)return;
  audioChunks=splitSpeechText(audioTextForChapter());audioIndex=0;audioActive=true; speakNextChunk();
 }
+function chooseGreekFemaleVoice(){
+ const voices=speechSynthesis.getVoices();
+ const greek=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("el"));
+ if(!greek.length)return null;
+ const femaleHints=/female|woman|elena|eleni|maria|mar[iy]a|anna|sofia|sophia|athina|athena|melina|irene|eirini|katerina|georgia|daphne|demi|zoe|penelope|calliope|νίκη|νικολέτα|ελεν|μαρία|άννα|σοφία|αθηνά|μελίνα|ειρήνη|κατερίνα/i;
+ const maleHints=/male|man|nikos|nikolaos|stefanos|george|dimitris|kostas|γιώργ|νικολ|στεφαν|δημητρ|κωνσταντ/i;
+ return greek.find(v=>femaleHints.test(v.name)&&!maleHints.test(v.name))
+   ||greek.find(v=>/female|woman/i.test(v.name))
+   ||greek.find(v=>!maleHints.test(v.name))
+   ||greek[0];
+}
+if("speechSynthesis" in window){
+ speechSynthesis.onvoiceschanged=()=>{chooseGreekFemaleVoice();};
+}
 function speakNextChunk(){
  if(!audioActive||audioIndex>=audioChunks.length){audioActive=false;updateAudioUI("Ολοκληρώθηκε η ακρόαση");return;}
  const utterance=new SpeechSynthesisUtterance(audioChunks[audioIndex++]);
- utterance.lang="el-GR";utterance.rate=Number(document.getElementById("audioRate").value)||1;
- const voices=speechSynthesis.getVoices();const greek=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("el"));
- if(greek)utterance.voice=greek;
+ utterance.lang="el-GR";
+ // Λίγο πιο αργός ρυθμός και ελαφρώς πιο φωτεινή χροιά για φυσικότερη αφήγηση.
+ utterance.rate=Number(document.getElementById("audioRate").value)||0.95;
+ utterance.pitch=1.06;
+ utterance.volume=1;
+ const greekFemale=chooseGreekFemaleVoice();
+ if(greekFemale)utterance.voice=greekFemale;
  utterance.onend=()=>{const previous=audioChunks[audioIndex-1]||"";clearTimeout(audioTimer);audioTimer=setTimeout(()=>speakNextChunk(),pauseAfterSentence(previous));};
  utterance.onerror=()=>{audioActive=false;updateAudioUI("Η ακρόαση διακόπηκε από τον browser");};
  speechSynthesis.speak(utterance);updateAudioUI("Ακούς το κεφάλαιο "+(currentChapter===0?"Πρόλογος":currentChapter));
