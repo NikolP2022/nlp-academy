@@ -281,5 +281,5 @@ function renderPage(){stopChapter();const b=books[currentBook],c=b.chapters[curr
 function goTo(n){currentChapter=Math.max(0,Math.min(books[currentBook].chapters.length-1,n));renderPage();document.getElementById("bookPage").scrollIntoView({block:"start",behavior:"smooth"});}
 function move(step){goTo(currentChapter+step);}
 // Αξιόπιστη αρχική προβολή: ανοίγει αυτόματα ο πρώτος τόμος ώστε να μην εμφανίζεται κενός αναγνώστης.
-window.addEventListener('DOMContentLoaded',()=>{try{if(!Array.isArray(window.VOLUME1_CHAPTERS)||window.VOLUME1_CHAPTERS.length<6)throw new Error('Το περιεχόμενο του Τόμου 1 δεν φορτώθηκε σωστά.');openBook('one');catch(error){console.error('Book reader initialization failed:',error);document.getElementById('library').classList.remove('hidden');document.getElementById('reader').classList.remove('active');}});
+window.addEventListener('DOMContentLoaded',()=>{try{if(!Array.isArray(window.VOLUME1_CHAPTERS)||window.VOLUME1_CHAPTERS.length<6)throw new Error('Το περιεχόμενο του Τόμου 1 δεν φορτώθηκε σωστά.');openBook('one');}catch(error){console.error('Book reader initialization failed(':,error);document.getElementById('library').classList.remove('hidden');document.getElementById('reader').classList.remove('active');}});
 </script></body></html>
