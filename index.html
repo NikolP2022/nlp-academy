@@ -242,14 +242,15 @@ function speakNextChunk(){
  if(!audioActive||audioIndex>=audioChunks.length){audioActive=false;updateAudioUI("Ολοκληρώθηκε η ακρόαση");return;}
  const chunk=audioChunks[audioIndex++];
  const utterance=new SpeechSynthesisUtterance(chunk.text);
- const selectedVoice=chunk.lang==="en"?chooseVoiceForLanguage("en"):chooseGreekFemaleVoice();
- utterance.lang=chunk.lang==="en"?(selectedVoice?.lang||"en-US"):"el-GR";
- // Διατηρούμε τη γυναικεία αφήγηση και επιλέγουμε ξεχωριστή φωνή για τα αγγλικά.
+ // Μία και η ίδια γυναικεία φωνή σε όλο το audiobook.
+ // Αλλάζουμε μόνο τη γλώσσα προφοράς για τις αγγλικές λέξεις.
+ const femaleVoice=chooseGreekFemaleVoice();
+ utterance.voice=femaleVoice||null;
+ utterance.lang=chunk.lang==="en"?"en-US":"el-GR";
  utterance.rate=Number(document.getElementById("audioRate").value)||0.95;
- utterance.pitch=chunk.lang==="en"?1.02:1.06;
+ utterance.pitch=1.06;
  utterance.volume=1;
- if(selectedVoice)utterance.voice=selectedVoice;
- utterance.onend=()=>{const previous=chunk.text;const switched=audioIndex<audioChunks.length&&audioChunks[audioIndex].lang!==chunk.lang;clearTimeout(audioTimer);audioTimer=setTimeout(()=>speakNextChunk(),switched?90:pauseAfterSentence(previous));};
+ utterance.onend=()=>{const previous=chunk.text;clearTimeout(audioTimer);audioTimer=setTimeout(()=>speakNextChunk(),pauseAfterSentence(previous));};
  utterance.onerror=()=>{audioActive=false;updateAudioUI("Η ακρόαση διακόπηκε από τον browser");};
  speechSynthesis.speak(utterance);updateAudioUI("Ακούς το κεφάλαιο "+(currentChapter===0?"Πρόλογος":currentChapter));
 }
