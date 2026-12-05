@@ -139,6 +139,16 @@ body{background:radial-gradient(ellipse at 50% 0%,#f7f3e9 0,#e9e4d9 72%);color:v
 @media(max-width:700px){.book-page:after{top:39px;right:30px;font-size:15px}.book-page p + p:before{margin-bottom:5px}}
 @media print{.book-page:after,.page-topline:after,.chapter-kicker:before,.section-title:after,.book-page p + p:before,.page-footer:before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
+
+.audio-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 24px;padding:14px 16px;border:1px solid #c8ad73;border-radius:14px;background:linear-gradient(135deg,#f8f3e7,#fffdf8);box-shadow:0 5px 18px rgba(49,72,54,.07)}
+.audio-label{font:600 12px Arial,sans-serif;letter-spacing:1px;color:#24513d;margin-right:5px}
+.audio-panel button{border:1px solid #28543f;border-radius:22px;padding:9px 15px;background:#174632;color:#fff;font-size:13px;cursor:pointer}
+.audio-panel button.audio-secondary{background:#fffdf8;color:#174632}
+.audio-panel button:disabled{opacity:.45;cursor:not-allowed}
+.audio-panel select{border:1px solid #c8ad73;border-radius:18px;padding:8px 10px;background:#fffdf8;color:#244b39}
+#audioStatus{font-size:12px;color:#6b604b;min-width:120px}
+@media(max-width:600px){.audio-panel{gap:7px}.audio-label{width:100%}.audio-panel button{padding:8px 11px}}
+
 </style></head>
 <body><header class="appbar"><div class="brand"><div class="brandmark">✦</div><div class="brandname">NIKOΛETA HEALTHY LIFE<small>HERBALIFE · NLP · LEADERSHIP LIBRARY</small></div></div><div class="appbar-actions"><button class="plainbtn" onclick="window.print()">Εκτύπωση / PDF</button></div></header>
 <main class="shell">
@@ -151,7 +161,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#f7f3e9 0,#e9e4d9 72%);color:v
 </div>
 <div class="note-strip"><div class="ornament">❧</div><div><strong>Ένα βιβλίο που διαβάζεται, μελετάται και εφαρμόζεται.</strong><p>Η σελιδοποίηση, η τυπογραφία και τα διακριτικά γραφικά έχουν σχεδιαστεί ως ενιαία εκδοτική ταυτότητα. Το εκπαιδευτικό περιεχόμενο θα αναπτύσσεται και θα ελέγχεται πριν χαρακτηριστεί ολοκληρωμένος κάθε τόμος.</p></div></div>
 </section>
-<section id="reader" class="reader"><div class="reader-head"><button class="back" onclick="closeBook()">← Επιστροφή στη βιβλιοθήκη</button><div class="reader-label" id="readerLabel"></div></div><div class="reader-titlebar"><div class="reader-volume-kicker">Η ΕΚΠΑΙΔΕΥΤΙΚΗ ΤΡΙΛΟΓΙΑ · HERBALIFE & NLP</div><h1 id="readerBookTitle"></h1><p id="readerBookSubtitle"></p></div><div class="reader-layout"><aside class="toc"><div class="toc-volume" id="tocVolume"></div><h3>Περιεχόμενα κεφαλαίων</h3><div id="tocItems"></div></aside><div class="page-wrap"><div class="progressline"><span id="progressBar"></span></div><article id="bookPage" class="book-page"></article><div class="page-controls"><div class="page-control-group"><button class="secondary" id="prevBtn" onclick="move(-1)">← Προηγούμενη</button></div><div class="page-position" id="pagePosition"></div><div class="page-control-group"><button class="primary" id="nextBtn" onclick="move(1)">Επόμενη →</button></div></div></div></div></section>
+<section id="reader" class="reader"><div class="reader-head"><button class="back" onclick="closeBook()">← Επιστροφή στη βιβλιοθήκη</button><div class="reader-label" id="readerLabel"></div></div><div class="reader-titlebar"><div class="reader-volume-kicker">Η ΕΚΠΑΙΔΕΥΤΙΚΗ ΤΡΙΛΟΓΙΑ · HERBALIFE & NLP</div><h1 id="readerBookTitle"></h1><p id="readerBookSubtitle"></p></div><div class="audio-panel" role="region" aria-label="Ακρόαση κεφαλαίου"><span class="audio-label">🎧 ΑΚΟΥΣΕ ΤΟ ΚΕΦΑΛΑΙΟ</span><button type="button" id="audioPlay" onclick="playChapter()">▶ Αναπαραγωγή</button><button type="button" class="audio-secondary" id="audioPause" onclick="pauseChapter()" disabled>Ⅱ Παύση</button><button type="button" class="audio-secondary" id="audioStop" onclick="stopChapter()" disabled>■ Διακοπή</button><select id="audioRate" aria-label="Ταχύτητα ανάγνωσης"><option value="0.85">Αργά</option><option value="1" selected>Κανονικά</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select><span id="audioStatus" aria-live="polite">Έτοιμο για ακρόαση</span></div><div class="reader-layout"><aside class="toc"><div class="toc-volume" id="tocVolume"></div><h3>Περιεχόμενα κεφαλαίων</h3><div id="tocItems"></div></aside><div class="page-wrap"><div class="progressline"><span id="progressBar"></span></div><article id="bookPage" class="book-page"></article><div class="page-controls"><div class="page-control-group"><button class="secondary" id="prevBtn" onclick="move(-1)">← Προηγούμενη</button></div><div class="page-position" id="pagePosition"></div><div class="page-control-group"><button class="primary" id="nextBtn" onclick="move(1)">Επόμενη →</button></div></div></div></div></section>
 </main>
 <script src="./volume1-content.js"></script>
 <script>
@@ -161,10 +171,55 @@ two:{label:"ΤΟΜΟΣ 2 · Η ΤΕΧΝΗ ΤΗΣ ΑΝΑΠΤΥΞΗΣ",title:"Η �
 three:{label:"ΤΟΜΟΣ 3 · ΗΓΕΣΙΑ ΚΑΙ ΕΠΙΤΥΧΙΑ",title:"Ηγεσία και Επιτυχία",chapters:[{title:"Ο τρίτος τόμος",deck:"Το περιεχόμενο θα γραφτεί μετά την ολοκλήρωση του δεύτερου τόμου.",sections:[["Υπό ανάπτυξη","Ο τρίτος τόμος δεν έχει ακόμη γραφτεί."]]}]}
 };
 let currentBook=null,currentChapter=0;
+
+let audioChunks=[],audioIndex=0,audioActive=false;
+function audioTextForChapter(){
+ const c=books[currentBook].chapters[currentChapter];
+ const raw=[c.title,...c.sections.flatMap(x=>x)].join(". ");
+ const holder=document.createElement("div");holder.innerHTML=raw;
+ return (holder.innerText||holder.textContent||"").replace(/\s+/g," ").trim();
+}
+function splitSpeechText(text,max=1500){
+ const sentences=text.match(/[^.!?;]+[.!?;]*/g)||[text],chunks=[];let part="";
+ for(const sentence of sentences){if((part+sentence).length>max&&part){chunks.push(part.trim());part="";}part+=sentence;}
+ if(part.trim())chunks.push(part.trim());return chunks;
+}
+function updateAudioUI(status){
+ document.getElementById("audioStatus").textContent=status;
+ document.getElementById("audioPause").disabled=!audioActive;
+ document.getElementById("audioStop").disabled=!audioActive&&!speechSynthesis.speaking&&!speechSynthesis.paused;
+ document.getElementById("audioPause").textContent=speechSynthesis.paused?"▶ Συνέχεια":"Ⅱ Παύση";
+}
+function playChapter(){
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){updateAudioUI("Η συσκευή δεν υποστηρίζει ακρόαση.");return;}
+ if(speechSynthesis.paused){speechSynthesis.resume();audioActive=true;updateAudioUI("Η ακρόαση συνεχίζεται");return;}
+ if(speechSynthesis.speaking)return;
+ audioChunks=splitSpeechText(audioTextForChapter());audioIndex=0;audioActive=true; speakNextChunk();
+}
+function speakNextChunk(){
+ if(!audioActive||audioIndex>=audioChunks.length){audioActive=false;updateAudioUI("Ολοκληρώθηκε η ακρόαση");return;}
+ const utterance=new SpeechSynthesisUtterance(audioChunks[audioIndex++]);
+ utterance.lang="el-GR";utterance.rate=Number(document.getElementById("audioRate").value)||1;
+ const voices=speechSynthesis.getVoices();const greek=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("el"));
+ if(greek)utterance.voice=greek;
+ utterance.onend=()=>speakNextChunk();
+ utterance.onerror=()=>{audioActive=false;updateAudioUI("Η ακρόαση διακόπηκε από τον browser");};
+ speechSynthesis.speak(utterance);updateAudioUI("Ακούς το κεφάλαιο "+(currentChapter===0?"Πρόλογος":currentChapter));
+}
+function pauseChapter(){
+ if(!("speechSynthesis" in window))return;
+ if(speechSynthesis.paused){speechSynthesis.resume();updateAudioUI("Η ακρόαση συνεχίζεται");}
+ else if(speechSynthesis.speaking){speechSynthesis.pause();updateAudioUI("Σε παύση");}
+}
+function stopChapter(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ audioActive=false;audioChunks=[];audioIndex=0;updateAudioUI("Η ακρόαση σταμάτησε");
+}
+
 function openBook(id){currentBook=id;currentChapter=0;document.getElementById("library").classList.add("hidden");document.getElementById("reader").classList.add("active");renderTOC();renderPage();document.getElementById("reader").scrollIntoView({block:"start",behavior:"smooth"});}
 function closeBook(){document.getElementById("reader").classList.remove("active");document.getElementById("library").classList.remove("hidden");document.getElementById("library").scrollIntoView({block:"start",behavior:"smooth"});}
 function renderTOC(){const b=books[currentBook];document.getElementById("readerLabel").textContent=b.label;document.getElementById("readerBookTitle").textContent=b.title;document.getElementById("readerBookSubtitle").textContent=currentBook==="one"?"Από τον νέο συνεργάτη στον επαγγελματία πωλητή και τον μελλοντικό ηγέτη · Η γνώση της επικοινωνίας, η κατανόηση των ανθρώπων και η ανάπτυξη επαγγελματικής νοοτροπίας.":"ΠΡΟΛΟΓΟΣ + "+(b.chapters.length-1)+" ΚΕΦΑΛΑΙΑ";document.getElementById("tocVolume").textContent=b.label;document.getElementById("tocItems").innerHTML=b.chapters.map((c,i)=>'<button class="'+(i===currentChapter?"active":"")+'" onclick="goTo('+i+')">'+(i===0?"ΠΡΟΛΟΓΟΣ":"ΚΕΦΑΛΑΙΟ "+String(i).padStart(2,"0"))+" · "+c.title+"</button>").join("");}
-function renderPage(){const b=books[currentBook],c=b.chapters[currentChapter],n=currentChapter+1;document.getElementById("bookPage").innerHTML='<div class="page-topline"><span>'+b.title+'</span><span>'+(currentChapter===0?"ΠΡΟΛΟΓΟΣ":"ΚΕΦΑΛΑΙΟ "+String(n-1).padStart(2,"0"))+'</span></div><div class="chapter-kicker">HERBALIFE · NLP · LEADERSHIP</div><h1 class="chapter-title">'+c.title+'</h1>'+c.sections.map((x,i)=>(x[0]?'<h2 class="section-title"><span class="mini-icon">'+["✦","❧","◇","◎","✧","♧"][i%6]+"</span>"+x[0]+"</h2>":"")+"<p>"+x[1]+"</p>").join("")+'<div class="page-footer"><span>NIKOΛΕΤΑ HEALTHY LIFE · HERBALIFE & NLP</span><span>'+String(n).padStart(3,"0")+"</span></div>";document.getElementById("prevBtn").disabled=currentChapter===0;document.getElementById("nextBtn").disabled=currentChapter===b.chapters.length-1;document.getElementById("pagePosition").textContent=(currentChapter===0?"ΠΡΟΛΟΓΟΣ":"ΚΕΦΑΛΑΙΟ "+currentChapter)+" · "+n+"/"+b.chapters.length;renderTOC();}
+function renderPage(){stopChapter();const b=books[currentBook],c=b.chapters[currentChapter],n=currentChapter+1;document.getElementById("bookPage").innerHTML='<div class="page-topline"><span>'+b.title+'</span><span>'+(currentChapter===0?"ΠΡΟΛΟΓΟΣ":"ΚΕΦΑΛΑΙΟ "+String(n-1).padStart(2,"0"))+'</span></div><div class="chapter-kicker">HERBALIFE · NLP · LEADERSHIP</div><h1 class="chapter-title">'+c.title+'</h1>'+c.sections.map((x,i)=>(x[0]?'<h2 class="section-title"><span class="mini-icon">'+["✦","❧","◇","◎","✧","♧"][i%6]+"</span>"+x[0]+"</h2>":"")+"<p>"+x[1]+"</p>").join("")+'<div class="page-footer"><span>NIKOΛΕΤΑ HEALTHY LIFE · HERBALIFE & NLP</span><span>'+String(n).padStart(3,"0")+"</span></div>";document.getElementById("prevBtn").disabled=currentChapter===0;document.getElementById("nextBtn").disabled=currentChapter===b.chapters.length-1;document.getElementById("pagePosition").textContent=(currentChapter===0?"ΠΡΟΛΟΓΟΣ":"ΚΕΦΑΛΑΙΟ "+currentChapter)+" · "+n+"/"+b.chapters.length;renderTOC();}
 function goTo(n){currentChapter=Math.max(0,Math.min(books[currentBook].chapters.length-1,n));renderPage();document.getElementById("bookPage").scrollIntoView({block:"start",behavior:"smooth"});}
 function move(step){goTo(currentChapter+step);}
 // Αξιόπιστη αρχική προβολή: ανοίγει αυτόματα ο πρώτος τόμος ώστε να μην εμφανίζεται κενός αναγνώστης.
